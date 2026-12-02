@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulations — Hari's Guide</title>
+<meta name="description" content="Interactive simulations of Hari's Guide: route discovery with a max-detour slider, a live trip with approaching-landmark alerts, and a landmark card with the AI guide. Sample data.">
+<style>
+  :root{--ink:#1a202c;--muted:#5b6b7b;--bg:#f4f6f8;--card:#fff;--line:#dde3e8;--navy:#173753;--blue:#2563eb;--green:#2c5f2d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:var(--navy)}
+  nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:.95rem}
+  nav a{text-decoration:none;font-weight:600;color:var(--navy)}
+  nav a:hover{text-decoration:underline}
+  header{background:linear-gradient(135deg,#173753,#2c5f2d);color:#fff;padding:44px 20px 36px;text-align:center}
+  header h1{margin:0 0 8px;font-size:2.1rem}
+  header p{margin:0 auto;max-width:680px;color:#dbe7db;font-size:1.05rem}
+  main{max-width:1020px;margin:0 auto;padding:28px 18px 10px}
+  section{margin-bottom:36px}
+  h2{font-size:1.5rem;margin:0 0 6px}
+  .lede{color:var(--muted);margin:0 0 16px;max-width:780px}
+  .note{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:12px 16px;color:#5b4a12;font-size:.95rem;margin-bottom:16px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(20,40,60,.06)}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .controls label{font-weight:600;font-size:.92rem}
+  select,button,input[type=range]{font:inherit}
+  select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .chipbtn{padding:8px 14px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;cursor:pointer}
+  .chipbtn.on{background:var(--navy);color:#fff}
+  .chipbtn:hover{opacity:.85}
+  .btn{padding:10px 18px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
+  .btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+  .btn:hover{opacity:.88}
+  .btn:disabled{opacity:.5;cursor:default}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:760px){.twocol{grid-template-columns:1fr}}
+  .mapbox{background:#e8eef3;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:180px}
+  .mapbox svg{width:100%;height:auto;display:block}
+  .routelist{list-style:none;margin:0;padding:0}
+  .routelist li{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start}
+  .routelist li.added{border-color:var(--green);background:#f0f7f0}
+  .mile{font-weight:700;color:var(--navy);white-space:nowrap;min-width:64px}
+  .routelist h4{margin:0 0 2px}
+  .routelist p{margin:0;color:var(--muted);font-size:.92rem}
+  .addbtn{margin-left:auto;padding:6px 12px;border-radius:999px;border:1px solid var(--green);background:#fff;color:var(--green);font-weight:700;cursor:pointer;white-space:nowrap}
+  .addbtn.added{background:var(--green);color:#fff}
+  .shot{width:100%;border-radius:10px;display:block;margin-top:12px}
+  .shotcap{color:var(--muted);font-size:.86rem;margin:6px 0 0}
+  .banner{background:#173753;color:#fff;border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  .banner b{font-size:1.1rem}
+  .banner p{margin:4px 0 0;color:#dbe7db}
+  .alert{background:#fff3cd;border:2px solid #e6a817;border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  .alert h3{margin:0 0 4px}
+  .alert p{margin:0 0 10px}
+  .progress{height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:10px 0 4px}
+  .progress>div{height:100%;background:var(--blue);width:0%}
+  .tripmeta{display:flex;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:.95rem}
+  .tripmeta b{color:var(--ink)}
+  .passed{color:var(--green);font-weight:700}
+  .qa button{margin:0 6px 6px 0}
+  .answer{background:#f7fafc;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:10px}
+  .answer p{margin:0 0 8px}
+  .answer .src{color:var(--muted);font-size:.86rem}
+  footer{max-width:1020px;margin:0 auto;padding:20px 18px 40px;text-align:center;color:var(--muted);font-size:.9rem}
+  footer a{color:var(--navy)}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">← Hari's Guide</a>
+  <a href="#route">Route planner</a>
+  <a href="#trip">Live trip</a>
+  <a href="#card">Landmark card &amp; AI</a>
+  <a href="https://github.com/harikrishnad1997/haris-guide" target="_blank" rel="noopener">GitHub</a>
+</nav>
+
+<header>
+  <h1>🎮 Simulations</h1>
+  <p>Try the app's core ideas in your browser — plan a route, ride along on a live trip, and ask the AI guide about a landmark.</p>
+</header>
+
+<main>
+  <div class="note"><b>Sample data, not the live app.</b> Mile markers, detour distances and the narration below are illustrative examples to show how the features work — they are not the app's live landmark data. The real app's numbers come from its on-device knowledge graph and Apple Maps routing. Pictures on this page are real screenshots from the app (v4.4.3).</div>
+
+  <section id="route">
+    <h2>1 · Route discovery</h2>
+    <p class="lede">Pick a route and a travel mode, then move the <b>Max detour</b> slider — just like the app (0–20 minutes, starts at 5). Landmarks further off the route than your detour allows drop out; the detour time is the round trip there and back, at 30 mph driving, 10 mph cycling, or 3 mph walking / transit.</p>
+    <div class="panel">
+      <div class="controls">
+        <label for="routeSel">Route</label>
+        <select id="routeSel">
+          <option value="springfield">Chicago → Springfield, IL · driving · ~200 mi</option>
+          <option value="loop">Chicago Loop walking tour · ~2.4 mi</option>
+          <option value="ferris">Ferris Bueller film trail, Chicago · driving · ~8.5 mi</option>
+        </select>
+        <span id="modeBtns">
+          <button class="chipbtn on" data-mode="driving">🚗 Driving</button>
+          <button class="chipbtn" data-mode="cycling">🚲 Cycling</button>
+          <button class="chipbtn" data-mode="walking">🚶 Walking</button>
+        </span>
+      </div>
+      <div class="controls">
+        <label for="detour">Max detour: <span id="detourVal">5 min</span></label>
+        <input type="range" id="detour" min="0" max="20" step="1" value="5" style="flex:1;min-width:180px">
+        <span id="routeCount" style="color:var(--muted)"></span>
+      </div>
+      <div class="twocol">
+        <div>
+          <div class="mapbox" id="routeMap" aria-label="Schematic route map"></div>
+          <img class="shot" src="screenshots/05-route-cards.jpg" alt="Places sheet: the landmarks along the route in order">
+          <p class="shotcap">The real app: Places along the route, in order, with mile marker, side and detour.</p>
+        </div>
+        <div>
+          <ul class="routelist" id="routeList"></ul>
+          <p style="color:var(--muted);font-size:.92rem" id="stopsNote">Tap + to add a landmark as a stop — added stops are numbered in route order, like the app.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trip">
+    <h2>2 · Live trip</h2>
+    <p class="lede">Press <b>Start trip</b> and ride the Chicago → Springfield sample route at high speed. The banner shows the next landmark; within half a mile of one, you get the app's “Approaching Landmark!” alert and a spoken-style narration snippet.</p>
+    <div class="panel">
+      <div class="banner"><b id="nextName">Next: Willis Tower</b><p id="nextDist">0.5 mi ahead · on the right</p></div>
+      <div class="alert" id="tripAlert" style="display:none">
+        <h3>🔔 Approaching Landmark!</h3>
+        <p id="alertText"></p>
+        <button class="btn" id="tellMoreBtn">Tell Me More</button>
+        <button class="btn secondary" id="dismissBtn">Dismiss</button>
+      </div>
+      <div class="controls">
+        <button class="btn" id="startTrip">▶ Start trip</button>
+        <button class="btn secondary" id="endTrip">End trip</button>
+      </div>
+      <div class="progress"><div id="tripBar"></div></div>
+      <div class="tripmeta"><span>Distance: <b id="tripDist">0.0 / 200 mi</b></span><span>Speed: <b>65 mph (simulated)</b></span><span>Remaining: <b id="tripRemain">200 mi</b></span><span>Passed: <b id="tripPassed">0 of 8</b></span></div>
+      <ul class="routelist" id="tripList" style="margin-top:14px"></ul>
+      <img class="shot" src="screenshots/12-live-trip.jpg" alt="Live trip with next landmark and an approaching-landmark alert" style="max-width:280px">
+      <p class="shotcap">The real app: live trip view with the next landmark and an approaching-landmark alert.</p>
+    </div>
+  </section>
+
+  <section id="card">
+    <h2>3 · Landmark card &amp; AI guide</h2>
+    <p class="lede">Pick a landmark, then tap a suggested question — the kind of answer the app's “Tell Me More” gives, with a sample write-up. In the real app the full story, photos, 3D flyover, Street View and sources live on the landmark card.</p>
+    <div class="panel qa">
+      <div class="controls" id="lmBtns">
+        <button class="chipbtn on" data-lm="willis">Willis Tower</button>
+        <button class="chipbtn" data-lm="art">Art Institute of Chicago</button>
+        <button class="chipbtn" data-lm="lincoln">Lincoln Home</button>
+      </div>
+      <div class="twocol">
+        <div>
+          <img class="shot" src="screenshots/07-landmark-card.jpg" alt="Landmark card with photo gallery, trivia and actions" style="max-width:300px;margin-top:0">
+          <p class="shotcap">The real app: landmark card — Photo / 3D / Street View, Did You Know?, history, Filmed Here.</p>
+        </div>
+        <div>
+          <div id="qBtns"></div>
+          <div class="answer" id="answerBox"><p><b id="ansTitle">Willis Tower</b></p><p id="ansText">Tap a question above to see a sample answer.</p><p class="src">Sample answer for this simulation — in the app, answers come with photos, sources and related landmarks.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><a href="index.html">← Back to Hari's Guide</a> · <a href="https://github.com/harikrishnad1997/haris-guide" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://harikrishnad1997.github.io/hari-pages/">All Hari Pages</a></p>
+</footer>
+
+<script>
+const SPEEDS = {driving:30, cycling:10, walking:3};
+const ROUTES = {
+  springfield: {name:"Chicago → Springfield, IL", total:200, stops:[
+    {name:"Willis Tower", cat:"Landmark building · Chicago", mile:0.5, side:"Right", off:0.3, blurb:"Completed in 1973 as the Sears Tower — 110 stories, once the world's tallest building. The Skydeck Ledge is a glass box 1,353 feet up."},
+    {name:"Route 66 Hall of Fame & Museum", cat:"Museum · Pontiac", mile:102, side:"Left", off:1.2, blurb:"Pontiac's museum to the Mother Road, Route 66 — memorabilia, murals and the town's historic downtown."},
+    {name:"McLean County Museum of History", cat:"Museum · Bloomington", mile:135, side:"Right", off:0.8, blurb:"Local history in Bloomington's 1903 courthouse, on the square in the heart of downtown."},
+    {name:"David Davis Mansion", cat:"Historic house · Bloomington", mile:136, side:"Left", off:1.5, blurb:"The 1872 home of Judge David Davis, Lincoln's friend and campaign manager — a Victorian showpiece."},
+    {name:"Lincoln Heritage Museum", cat:"Museum · Lincoln, IL", mile:155, side:"Right", off:2.0, blurb:"Lincoln, Illinois — the town named for Abraham Lincoln before he was president, with a museum to his life here."},
+    {name:"Abraham Lincoln Presidential Library & Museum", cat:"Museum · Springfield", mile:197, side:"Left", off:0.6, blurb:"Springfield's presidential library and museum — Lincoln's life from Springfield lawyer to president."},
+    {name:"Lincoln Home National Historic Site", cat:"National historic site · Springfield", mile:199, side:"Right", off:0.4, blurb:"The only home Abraham Lincoln ever owned. He lived here with Mary from 1844 until they left for Washington in 1861."},
+    {name:"Old State Capitol", cat:"Historic building · Springfield", mile:199.5, side:"Left", off:0.5, blurb:"Where Lincoln gave his 'House Divided' speech in 1858 — the centre of Springfield's historic downtown."}
+  ]},
+  loop: {name:"Chicago Loop walking tour", total:2.4, stops:[
+    {name:"Willis Tower", cat:"Landmark building", mile:0.0, side:"Right", off:0.1, blurb:"Completed in 1973 as the Sears Tower — 110 stories, once the world's tallest building."},
+    {name:"Art Institute of Chicago", cat:"Museum", mile:0.7, side:"Left", off:0.2, blurb:"Founded in 1879 — one of the oldest and largest art museums in the US, on Michigan Avenue at Adams."},
+    {name:"Millennium Park · Cloud Gate", cat:"Park & public art", mile:1.0, side:"Right", off:0.1, blurb:"Anish Kapoor's 'Bean' (2006) — the polished-steel sculpture at the heart of Millennium Park."},
+    {name:"Chicago Theatre", cat:"Landmark building", mile:1.5, side:"Left", off:0.3, blurb:"The 1921 movie palace on State Street, with its famous vertical 'CHICAGO' sign."},
+    {name:"Chicago Riverwalk", cat:"Park & waterfront", mile:1.9, side:"Right", off:0.2, blurb:"The riverwalk along the Chicago River — the city's second shoreline, below Wacker Drive."},
+    {name:"Tribune Tower", cat:"Landmark building", mile:2.2, side:"Left", off:0.3, blurb:"The 1925 neo-Gothic tower on Michigan Avenue, built from stones collected from famous buildings worldwide."}
+  ]},
+  ferris: {name:"Ferris Bueller film trail, Chicago", total:8.5, stops:[
+    {name:"Art Institute of Chicago", cat:"Filmed here · Ferris Bueller's Day Off (1986)", mile:0.0, side:"Left", off:0.2, blurb:"Ferris, Sloane and Cameron wander the galleries — the Seurat, the Chagall windows, the lions out front."},
+    {name:"Willis Tower (Sears Tower)", cat:"Filmed here · Ferris Bueller's Day Off (1986)", mile:0.7, side:"Right", off:0.3, blurb:"The trio look out over the city from the Skydeck, 103 floors up."},
+    {name:"Chicago Board of Trade", cat:"Filmed here · Ferris Bueller's Day Off (1986)", mile:1.1, side:"Left", off:0.4, blurb:"The trading-floor scene — and the Art Deco tower at LaSalle and Jackson."},
+    {name:"Wrigley Field", cat:"Filmed here · Ferris Bueller's Day Off (1986)", mile:7.8, side:"Right", off:0.4, blurb:"Ferris catches a foul ball at a Cubs game — the ballpark has stood in Lakeview since 1914."}
+  ]}
+};
+let mode = "driving", routeKey = "springfield", added = new Set();
+const $ = id => document.getElementById(id);
+function detourMin(off){ return off*2 / SPEEDS[mode] * 60; }
+function renderRoute(){
+  const r = ROUTES[routeKey], max = +$("detour").value;
+  $("detourVal").textContent = max + " min";
+  const shown = r.stops.filter(s => detourMin(s.off) <= max);
+  $("routeCount").textContent = shown.length + " of " + r.stops.length + " places within " + max + " min detour";
+  $("routeList").innerHTML = shown.map((s,i)=>{
+    const key = routeKey+":"+s.name, isAdded = added.has(key);
+    return `<li class="${isAdded?'added':''}"><span class="mile">mi ${s.mile}</span><div><h4>${isAdded?'#'+([...added].filter(k=>k.startsWith(routeKey)).indexOf(key)+1)+' ':''}${s.name}</h4><p>${s.cat} · ${s.side} · ${s.off} mi off route · +${detourMin(s.off).toFixed(1)} min detour</p></div><button class="addbtn ${isAdded?'added':''}" data-key="${key}">${isAdded?'✓ Added':'＋ Add'}</button></li>`;
+  }).join("") || `<li><div><h4>No places within this detour</h4><p>Raise the Max detour slider — the app starts at 5 minutes.</p></div></li>`;
+  // schematic map: route line, pins by mile % and side offset
+  const pts = r.stops.map(s=>{
+    const x = 8 + (s.mile/r.total)*84, y = s.side==="Left"? 34 : s.side==="Right"? 66 : 50;
+    const inRange = detourMin(s.off) <= max;
+    return `<circle cx="${x}" cy="${y}" r="5" fill="${inRange?'#2563eb':'#cbd5e1'}"/><text x="${x}" y="${y-9}" font-size="9" text-anchor="middle" fill="#334155">${s.name.split(' ')[0]}</text>`;
+  }).join("");
+  $("routeMap").innerHTML = `<svg viewBox="0 0 100 100" role="img" aria-label="Schematic route"><path d="M4,50 Q30,${routeKey==='loop'?'38':'50'} 55,50 T96,50" stroke="#2563eb" stroke-width="3" fill="none"/><circle cx="4" cy="50" r="5" fill="#2c5f2d"/><circle cx="96" cy="50" r="5" fill="#c05621"/>${pts}<text x="4" y="92" font-size="9" fill="#5b6b7b">Start</text><text x="96" y="92" font-size="9" text-anchor="end" fill="#5b6b7b">End · ${r.total} mi</text></svg><p style="color:var(--muted);font-size:.88rem;margin:8px 0 0">Schematic — not to scale. Blue pins are within your max detour; grey pins are beyond it.</p>`;
+}
+$("routeSel").addEventListener("change", e=>{ routeKey=e.target.value; added=new Set(); renderRoute(); });
+document.querySelectorAll("#modeBtns .chipbtn").forEach(b=>b.addEventListener("click", ()=>{
+  document.querySelectorAll("#modeBtns .chipbtn").forEach(x=>x.classList.remove("on")); b.classList.add("on"); mode=b.dataset.mode; renderRoute();
+}));
+$("detour").addEventListener("input", renderRoute);
+$("routeList").addEventListener("click", e=>{
+  const b=e.target.closest(".addbtn"); if(!b) return;
+  const k=b.dataset.key; added.has(k)?added.delete(k):added.add(k); renderRoute();
+});
+renderRoute();
+
+// --- Live trip (Springfield route) ---
+let tripTimer=null, tripMi=0, alerted=new Set(), tripRunning=false;
+const tripStops = ROUTES.springfield.stops;
+function renderTrip(){
+  const total=ROUTES.springfield.total;
+  $("tripBar").style.width = (tripMi/total*100)+"%";
+  $("tripDist").textContent = tripMi.toFixed(1)+" / "+total+" mi";
+  $("tripRemain").textContent = Math.max(0,total-tripMi).toFixed(1)+" mi";
+  const passed = tripStops.filter(s=>s.mile<=tripMi);
+  $("tripPassed").textContent = passed.length+" of "+tripStops.length;
+  const next = tripStops.find(s=>s.mile>tripMi);
+  if(next){ $("nextName").textContent="Next: "+next.name; $("nextDist").textContent=(next.mile-tripMi).toFixed(1)+" mi ahead · on the "+next.side.toLowerCase(); }
+  else { $("nextName").textContent="Arrived in Springfield"; $("nextDist").textContent="Trip complete — 8 landmarks passed."; }
+  $("tripList").innerHTML = tripStops.map(s=>{
+    const done=s.mile<=tripMi, isNext=next===s;
+    return `<li><span class="mile">mi ${s.mile}</span><div><h4>${done?'<span class="passed">✓ </span>':''}${s.name}</h4><p>${s.cat} · ${s.side} · ${isNext?'<b>next up</b>':done?'passed':'ahead'}</p></div></li>`;
+  }).join("");
+  // approaching alert: within 0.5 mi, once per stop
+  if(next && (next.mile-tripMi)<=0.5 && !alerted.has(next.name)){
+    alerted.add(next.name);
+    $("alertText").textContent = next.name+" — "+next.blurb;
+    $("tripAlert").style.display="block";
+  }
+}
+$("startTrip").addEventListener("click", ()=>{
+  if(tripRunning) return; tripRunning=true; $("startTrip").disabled=true;
+  tripTimer=setInterval(()=>{
+    tripMi=Math.min(ROUTES.springfield.total, tripMi+2); renderTrip();
+    if(tripMi>=ROUTES.springfield.total){ clearInterval(tripTimer); tripRunning=false; $("startTrip").disabled=false; $("startTrip").textContent="↻ Replay trip"; }
+  }, 200);
+});
+$("endTrip").addEventListener("click", ()=>{ clearInterval(tripTimer); tripRunning=false; tripMi=0; alerted=new Set(); $("tripAlert").style.display="none"; $("startTrip").disabled=false; $("startTrip").textContent="▶ Start trip"; renderTrip(); });
+$("dismissBtn").addEventListener("click", ()=>{ $("tripAlert").style.display="none"; });
+$("tellMoreBtn").addEventListener("click", ()=>{ document.getElementById("card").scrollIntoView({behavior:"smooth"}); });
+renderTrip();
+
+// --- Landmark card & AI ---
+const QA = {
+  willis:{title:"Willis Tower", qs:[
+    ["When was it built?", "Completed in 1973 as the Sears Tower, it was the world's tallest building for 25 years. It has 110 stories and stands 1,451 feet tall — 1,729 feet with its antennas."],
+    ["What is the Skydeck Ledge?", "Glass boxes that extend 4.3 feet out from the 103rd floor, 1,353 feet above the street. On a clear day you can see four states: Illinois, Indiana, Michigan and Wisconsin."],
+    ["Was it in a film?", "Yes — Ferris Bueller's Day Off (1986) is the famous one: Ferris, Sloane and Cameron take in the view from the Skydeck."] ]},
+  art:{title:"Art Institute of Chicago", qs:[
+    ["When was it founded?", "Founded in 1879, it is one of the oldest and largest art museums in the United States, on Michigan Avenue at Adams Street."],
+    ["What is it famous for?", "Its Impressionist collection — including Seurat's 'A Sunday on La Grande Jatte' — plus the two bronze lions that guard the Michigan Avenue entrance."],
+    ["Was it in a film?", "Yes — the gallery scene in Ferris Bueller's Day Off (1986) was filmed here."] ]},
+  lincoln:{title:"Lincoln Home National Historic Site", qs:[
+    ["Who lived here?", "Abraham and Mary Lincoln lived in this house in Springfield from 1844 until they left for Washington in 1861. It was the only home Lincoln ever owned."],
+    ["What can you see there?", "The restored 12-room house, furnished as the Lincolns had it, plus the surrounding historic neighbourhood — a National Park Service site."],
+    ["Why Springfield?", "Lincoln moved to Springfield in 1837 as a young lawyer, practised law here, served in the state legislature, and launched his national career from the Old State Capitol nearby."] ]}
+};
+let lm="willis";
+function renderQA(){
+  const d=QA[lm]; $("ansTitle").textContent=d.title;
+  $("qBtns").innerHTML=d.qs.map((q,i)=>`<button class="chipbtn" data-i="${i}">${q[0]}</button>`).join("");
+  $("ansText").textContent="Tap a question above to see a sample answer.";
+}
+document.querySelectorAll("#lmBtns .chipbtn").forEach(b=>b.addEventListener("click", ()=>{
+  document.querySelectorAll("#lmBtns .chipbtn").forEach(x=>x.classList.remove("on")); b.classList.add("on"); lm=b.dataset.lm; renderQA();
+}));
+$("qBtns").addEventListener("click", e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  const q=QA[lm].qs[+b.dataset.i];
+  document.querySelectorAll("#qBtns .chipbtn").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+  $("ansText").textContent=q[1];
+});
+renderQA();
+</script>
+<script>document.querySelectorAll('a[href]:not([href^="#"])').forEach(function(a){a.target="_blank";a.rel="noopener";});</script>
+</body>
+</html>

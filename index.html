@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari's Guide — Route Landmark Explorer</title>
+<meta name="description" content="Hari's Guide turns road trips, city walks and commutes into narrated history tours. 30,000+ US landmarks, walking tours, movie filming locations, route discovery and an AI guide — for iPhone.">
+<style>
+  :root{--ink:#1a202c;--muted:#5b6b7b;--bg:#f4f6f8;--card:#fff;--line:#dde3e8;--navy:#173753;--green:#2c5f2d;--blue:#2563eb;--terra:#c05621}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:var(--navy)}
+  header.hero{background:linear-gradient(135deg,#173753,#2c5f2d);color:#fff;padding:56px 20px 48px;text-align:center}
+  header.hero h1{margin:0 0 6px;font-size:2.5rem;line-height:1.15}
+  header.hero p.tag{margin:0 auto 20px;max-width:680px;color:#dbe7db;font-size:1.15rem}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 22px}
+  .badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:.88rem;color:#fff}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .btn{display:inline-block;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700;font-size:1rem;background:#fff;color:#173753}
+  .btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+  .btn:hover{opacity:.88}
+  nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:.95rem}
+  nav a{text-decoration:none;font-weight:600;color:var(--navy)}
+  nav a:hover{text-decoration:underline}
+  main{max-width:1020px;margin:0 auto;padding:28px 18px 10px}
+  section{margin-bottom:40px}
+  h2{font-size:1.6rem;margin:0 0 6px}
+  .lede{color:var(--muted);margin:0 0 18px;max-width:760px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(20,40,60,.06)}
+  .card .ic{font-size:1.7rem;line-height:1}
+  .card h3{margin:10px 0 6px;font-size:1.12rem}
+  .card p{margin:0;color:var(--muted)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .step img{width:100%;border-radius:10px;display:block;margin-bottom:12px}
+  .step h3{margin:0 0 6px}
+  .step p{margin:0;color:var(--muted);font-size:.95rem}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+  figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  figure img{width:100%;display:block}
+  figcaption{padding:10px 12px;font-size:.86rem;color:var(--muted)}
+  .sim-banner{background:#173753;color:#fff;border-radius:14px;padding:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .sim-banner h2{color:#fff;margin:0 0 6px}
+  .sim-banner p{margin:0;color:#dbe7db;max-width:560px}
+  .stats{display:flex;flex-wrap:wrap;gap:10px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;flex:1 1 160px}
+  .stat b{display:block;font-size:1.5rem;color:var(--navy)}
+  .stat span{color:var(--muted);font-size:.9rem}
+  .note{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:14px 16px;color:#5b4a12;font-size:.95rem}
+  footer{max-width:1020px;margin:0 auto;padding:20px 18px 40px;text-align:center;color:var(--muted);font-size:.9rem}
+  footer a{color:var(--navy)}
+  @media (max-width:600px){header.hero h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">Hari's Guide</a>
+  <a href="simulations.html">Simulations</a>
+  <a href="#features">Features</a>
+  <a href="#screenshots">Screenshots</a>
+  <a href="https://github.com/harikrishnad1997/haris-guide" target="_blank" rel="noopener">GitHub</a>
+</nav>
+
+<header class="hero">
+  <h1>🧭 Hari's Guide</h1>
+  <p class="tag">Route Landmark Explorer turns road trips, city walks and commutes into narrated history tours — landmarks, walking tours and movie filming locations, all around you.</p>
+  <div class="badges">
+    <span class="badge">30,000+ US landmarks</span>
+    <span class="badge">4,400 film locations · 4,600 films &amp; series</span>
+    <span class="badge">~28,000 cities with limits</span>
+    <span class="badge">iPhone · iOS 17+</span>
+    <span class="badge">TestFlight 4.4.3</span>
+  </div>
+  <div class="cta">
+    <a class="btn" href="simulations.html">▶ Try the simulations</a>
+    <a class="btn ghost" href="https://github.com/harikrishnad1997/haris-guide" target="_blank" rel="noopener">View on GitHub</a>
+    <a class="btn" href="https://testflight.apple.com/join/cqHdyecP" target="_blank" rel="noopener">Get it on TestFlight</a>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="sim-banner">
+      <div>
+        <h2>See it working — before you install it</h2>
+        <p>Try a route planner, a live trip with approaching-landmark alerts, and a landmark card with the AI guide — all interactive, right in your browser, on the <a style="color:#fff" href="simulations.html">Simulations page</a>.</p>
+      </div>
+      <a class="btn" href="simulations.html">Open simulations →</a>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>What you can do</h2>
+    <p class="lede">Open it anywhere in the US and it shows the landmarks, walking tours and movie filming locations around you. Plan a route and it finds the historic places along the way, tells you which side of the road they're on and how far off the route they are, and tells you about each one as you pass.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🧭</div><h3>Explore</h3><p>30,000+ US landmarks, museums, parks, historic districts and film locations on a map, with suggested walking tours from wherever you are.</p></div>
+      <div class="card"><div class="ic">🏙️</div><h3>City guide</h3><p>Search a city for its real city limits, summary and history, a ranked must-see list and a highlights walking tour. Search a state for its borders, story and must-see places.</p></div>
+      <div class="card"><div class="ic">🚶</div><h3>Walking tours</h3><p>Round-trip walks you can start anywhere, with a stop list and your own start and end points — including food-heritage walks.</p></div>
+      <div class="card"><div class="ic">🎬</div><h3>Movie trails</h3><p>Search a film or series to see where it was filmed, grouped by city, and walk the trail.</p></div>
+      <div class="card"><div class="ic">🗺️</div><h3>Route discovery</h3><p>Plan a drive, bike ride, walk or transit trip and get every landmark along the way — mile marker, side of the road, and how many minutes the side trip adds.</p></div>
+      <div class="card"><div class="ic">🃏</div><h3>Landmark cards</h3><p>Photos, 3D flyover, Street View, history, trivia, “Filmed Here” credits and the full street address.</p></div>
+      <div class="card"><div class="ic">🤖</div><h3>AI guide</h3><p>“Tell Me More” write-ups and a chat that answers questions about any landmark, with sources. Plan whole multi-day trips by asking.</p></div>
+      <div class="card"><div class="ic">🎧</div><h3>Narration</h3><p>Hear landmarks described as you approach them, plus a full narrated tour of your journey — even with the screen locked.</p></div>
+      <div class="card"><div class="ic">🚗</div><h3>Turn-by-turn</h3><p>In-app navigation with spoken turns, rerouting, and stories about the places you pass.</p></div>
+      <div class="card"><div class="ic">📷</div><h3>Photo identify</h3><p>Take a photo of a building and jump straight to its landmark card.</p></div>
+      <div class="card"><div class="ic">🔖</div><h3>Saved</h3><p>Keep Ask AI trip plans, routes, walking tours and narrated stories on your phone and open them again later, offline too.</p></div>
+      <div class="card"><div class="ic">📴</div><h3>Offline</h3><p>Run every AI feature on the phone (iPhone 15 Pro or newer) with the on-device Gemma 4 model. Landmark data, city limits and walking tours are stored on the phone.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="lede">Four steps, from opening the map to hearing the story as you pass.</p>
+    <div class="steps">
+      <div class="step"><img src="screenshots/01-home.jpg" alt="Explore home screen with landmark pins and walking tours"><h3>1. Explore</h3><p>Pins are landmarks, coloured by category. The sheet below shows walking tours, landmarks near you and movie trails.</p></div>
+      <div class="step"><img src="screenshots/03-plan-route.jpg" alt="Route planner with destination suggestions"><h3>2. Plan a route</h3><p>Pick a start and destination, choose driving, cycling, walking or transit — the app finds the historic places along the way.</p></div>
+      <div class="step"><img src="screenshots/05-route-cards.jpg" alt="Places sheet: the landmarks along the route in order"><h3>3. Pick your stops</h3><p>Each landmark shows its mile marker, side of the road, how far off the route it is, and the detour in minutes. Tap + to add it as a stop.</p></div>
+      <div class="step"><img src="screenshots/12-live-trip.jpg" alt="Live trip with next landmark and an approaching-landmark alert"><h3>4. Start the trip</h3><p>Within about half a mile of a landmark you get an “Approaching Landmark!” card and a spoken alert, once per trip.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>By the numbers</h2>
+    <div class="stats">
+      <div class="stat"><b>30,000+</b><span>US landmarks, museums, parks, historic districts &amp; film locations</span></div>
+      <div class="stat"><b>4,400</b><span>filming locations for ~4,600 films &amp; series</span></div>
+      <div class="stat"><b>~28,000</b><span>cities, towns &amp; townships with official limits</span></div>
+      <div class="stat"><b>0–20 min</b><span>max-detour slider on every route (starts at 5)</span></div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <h2>Screenshots</h2>
+    <p class="lede">Taken with version 4.4.3 in the iOS Simulator (iPhone 16 Pro, Chicago). Tap any image to open it full size.</p>
+    <div class="gallery">
+      <figure><a href="screenshots/01-home.jpg"><img src="screenshots/01-home.jpg" alt="Explore home screen"></a><figcaption>01 · Explore home — pins, tours &amp; nearby landmarks</figcaption></figure>
+      <figure><a href="screenshots/02-search.jpg"><img src="screenshots/02-search.jpg" alt="Search results"></a><figcaption>02 · Search — places, dishes, films &amp; landmarks</figcaption></figure>
+      <figure><a href="screenshots/03-plan-route.jpg"><img src="screenshots/03-plan-route.jpg" alt="Route planner"></a><figcaption>03 · Plan a route</figcaption></figure>
+      <figure><a href="screenshots/04-route-map.jpg"><img src="screenshots/04-route-map.jpg" alt="Route on the map"></a><figcaption>04 · Route on the map — alternates &amp; time bubbles</figcaption></figure>
+      <figure><a href="screenshots/05-route-cards.jpg"><img src="screenshots/05-route-cards.jpg" alt="Places along the route"></a><figcaption>05 · Places along the route, in order</figcaption></figure>
+      <figure><a href="screenshots/06-trip-summary.jpg"><img src="screenshots/06-trip-summary.jpg" alt="Trip summary"></a><figcaption>06 · Trip summary — towns &amp; corridor story</figcaption></figure>
+      <figure><a href="screenshots/07-landmark-card.jpg"><img src="screenshots/07-landmark-card.jpg" alt="Landmark card"></a><figcaption>07 · Landmark card — photos, trivia, address</figcaption></figure>
+      <figure><a href="screenshots/08-landmark-3d.jpg"><img src="screenshots/08-landmark-3d.jpg" alt="Landmark card 3D tab"></a><figcaption>08 · Landmark card — 3D flyover</figcaption></figure>
+      <figure><a href="screenshots/09-tell-me-more.jpg"><img src="screenshots/09-tell-me-more.jpg" alt="Tell Me More"></a><figcaption>09 · Tell Me More — the full story &amp; questions</figcaption></figure>
+      <figure><a href="screenshots/10-walking-tour.jpg"><img src="screenshots/10-walking-tour.jpg" alt="Walking tour preview"></a><figcaption>10 · Walking tour preview</figcaption></figure>
+      <figure><a href="screenshots/11-walking-tour-map.jpg"><img src="screenshots/11-walking-tour-map.jpg" alt="Walking tour on the map"></a><figcaption>11 · Walking tour on the map</figcaption></figure>
+      <figure><a href="screenshots/12-live-trip.jpg"><img src="screenshots/12-live-trip.jpg" alt="Live trip"></a><figcaption>12 · Live trip — next landmark &amp; alert</figcaption></figure>
+      <figure><a href="screenshots/13-film-locations.jpg"><img src="screenshots/13-film-locations.jpg" alt="Film locations"></a><figcaption>13 · Film locations, grouped by city</figcaption></figure>
+      <figure><a href="screenshots/14-city-guide.jpg"><img src="screenshots/14-city-guide.jpg" alt="City guide"></a><figcaption>14 · City guide — limits, About &amp; must-see</figcaption></figure>
+      <figure><a href="screenshots/15-options-menu.jpg"><img src="screenshots/15-options-menu.jpg" alt="Options menu"></a><figcaption>15 · Options — radius, Saved &amp; Settings</figcaption></figure>
+      <figure><a href="screenshots/16-knowledge-graph.jpg"><img src="screenshots/16-knowledge-graph.jpg" alt="Knowledge graph"></a><figcaption>16 · Knowledge graph — landmarks, cities, films</figcaption></figure>
+      <figure><a href="screenshots/17-ask-ai.jpg"><img src="screenshots/17-ask-ai.jpg" alt="Ask AI about the area"></a><figcaption>17 · Ask AI about the area</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Privacy &amp; developers</h2>
+    <p class="lede">No ads. Sign in with Apple; the app keeps only the account's name and email, and Settings → Account → Delete Account removes them. Location is used on the phone to find landmarks and follow your trip. In Offline mode nothing is sent to cloud AI services.</p>
+    <p class="lede">Native Swift 5.9 / SwiftUI for iPhone (iOS 17+), Apple MapKit, an on-device knowledge graph, and cloud or on-device LLMs. Build it yourself from the repo — see the README for the build steps, API keys and architecture docs.</p>
+    <div class="cta" style="justify-content:flex-start">
+      <a class="btn" style="background:#173753;color:#fff" href="https://github.com/harikrishnad1997/haris-guide" target="_blank" rel="noopener">GitHub repo →</a>
+      <a class="btn" style="background:#fff;color:#173753;border:1px solid #173753" href="simulations.html">Try the simulations →</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="note">Testers get the app through TestFlight (version 4.4.3). Screenshots are from the app, not from the simulations — the simulations on the next page use sample data and are labelled as such.</div>
+  </section>
+</main>
+
+<footer>
+  <p>Hari's Guide — Route Landmark Explorer · by <a href="https://github.com/harikrishnad1997" target="_blank" rel="noopener">Harikrishna Dev</a> · <a href="https://github.com/harikrishnad1997/haris-guide" target="_blank" rel="noopener">Site source on GitHub</a> · <a href="https://testflight.apple.com/join/cqHdyecP" target="_blank" rel="noopener">TestFlight beta</a> · App source is private; the app code is MIT-licensed in its own repo, bundled data keeps its own terms · <a href="https://harikrishnad1997.github.io/hari-pages/">All Hari Pages</a></p>
+</footer>
+<script>document.querySelectorAll('a[href]:not([href^="#"])').forEach(function(a){a.target="_blank";a.rel="noopener";});</script>
+</body>
+</html>
