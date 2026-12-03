@@ -118,7 +118,6 @@
   .demo-copy li{position:relative;padding-left:28px;margin-bottom:10px;color:var(--ink)}
   .demo-copy li::before{content:"";position:absolute;left:0;top:.35em;width:18px;height:18px;border-radius:50%;background:#e7f1ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%230a7aff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
   .demo-copy .links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-  .demo-copy .gif{font-size:.88rem;color:var(--muted)}
   .demo-phone{display:flex;justify-content:center;position:relative}
   .demo-phone::before{content:"";position:absolute;inset:6% 4%;border-radius:50%;background:#dcebff;filter:blur(50px)}
   .demo-phone .device{position:relative;width:300px}
@@ -193,6 +192,17 @@
   .strip button:hover{transform:translateY(-4px)}
   .strip img{width:100%;height:auto;aspect-ratio:600/1304;object-fit:cover}
   .strip figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;text-align:center}
+  /* screenshots sit on a dark band so the light app screens stand out */
+  #screenshots{background:linear-gradient(160deg,#0b1f33,#173753);color:#fff}
+  #screenshots h2{color:#fff}
+  #screenshots .sub{color:rgba(255,255,255,.72)}
+  #screenshots .eyebrow{color:#5be38a}
+  #screenshots .arrows button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+  #screenshots .arrows button:hover{background:rgba(255,255,255,.16)}
+  #screenshots .strip button{padding:6px;background:#0a0f16;border-radius:28px;box-shadow:0 0 0 1.5px #2b3644,0 14px 30px rgba(0,0,0,.4)}
+  #screenshots .strip img{border-radius:22px}
+  #screenshots .strip figcaption{color:rgba(255,255,255,.72)}
+  #screenshots .strip{scrollbar-color:rgba(255,255,255,.3) transparent}
   dialog.lightbox{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;margin:0}
   dialog.lightbox::backdrop{background:rgba(8,16,26,.88);backdrop-filter:blur(4px)}
   .lb{width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:18px;padding:24px}
@@ -357,7 +367,7 @@
         <li>“Did you know?” trivia and a historical summary</li>
         <li>Directions, Add Stop and Tell Me More in one tap</li>
       </ul>
-      <div class="links"><a class="btn dark" href="https://testflight.apple.com/join/cqHdyecP" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg>Try it on TestFlight</a><a class="gif" href="demos/app-explore.gif">Download GIF</a></div>
+      <div class="links"><a class="btn dark" href="https://testflight.apple.com/join/cqHdyecP" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg>Try it on TestFlight</a></div>
     </div>
   </div>
   <div class="demo-panel" role="tabpanel" id="p-route" aria-labelledby="t-route" hidden>
@@ -370,7 +380,7 @@
         <li>Max-detour slider from 0 to 20 minutes</li>
         <li>Compare up to 3 routes; add stops in route order</li>
       </ul>
-      <div class="links"><a class="btn dark" href="https://testflight.apple.com/join/cqHdyecP" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg>Try it on TestFlight</a><a class="gif" href="demos/app-route.gif">Download GIF</a></div>
+      <div class="links"><a class="btn dark" href="https://testflight.apple.com/join/cqHdyecP" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg>Try it on TestFlight</a></div>
     </div>
   </div>
   <div class="demo-panel" role="tabpanel" id="p-trip" aria-labelledby="t-trip" hidden>
@@ -383,7 +393,7 @@
         <li>An alert for each landmark, once per trip</li>
         <li>Tell Me More or Story &amp; Details without stopping</li>
       </ul>
-      <div class="links"><a class="btn dark" href="https://testflight.apple.com/join/cqHdyecP" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg>Try it on TestFlight</a><a class="gif" href="demos/app-trip.gif">Download GIF</a></div>
+      <div class="links"><a class="btn dark" href="https://testflight.apple.com/join/cqHdyecP" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg>Try it on TestFlight</a></div>
     </div>
   </div>
   <div class="demo-panel" role="tabpanel" id="p-ai" aria-labelledby="t-ai" hidden>
@@ -396,7 +406,7 @@
         <li>Answers with photos, sources and a Listen button</li>
         <li>Plan a walk from here to what’s nearby</li>
       </ul>
-      <div class="links"><a class="btn dark" href="https://testflight.apple.com/join/cqHdyecP" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg>Try it on TestFlight</a><a class="gif" href="demos/app-ai.gif">Download GIF</a></div>
+      <div class="links"><a class="btn dark" href="https://testflight.apple.com/join/cqHdyecP" target="_blank" rel="noopener"><svg><use href="#i-apple"/></svg>Try it on TestFlight</a></div>
     </div>
   </div>
 </div></section>
@@ -597,7 +607,7 @@
 </main>
 
 <footer><div class="wrap">
-  <div><a class="logo" href="./" style="margin-bottom:8px"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#173753" stroke="rgba(255,255,255,.2)"/><path d="M32 12c-8.3 0-15 6.5-15 14.6C17 37.5 32 52 32 52s15-14.5 15-25.4C47 18.5 40.3 12 32 12z" fill="#34c759"/><circle cx="32" cy="27" r="5.5" fill="#173753"/></svg>Hari's Guide</a>Route Landmark Explorer, by <a href="https://github.com/harikrishnad1997" target="_blank" rel="noopener">Harikrishna Dev</a></div>
+  <div><a class="logo" href="./" style="margin-bottom:8px"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#173753" stroke="rgba(255,255,255,.2)"/><path d="M32 12c-8.3 0-15 6.5-15 14.6C17 37.5 32 52 32 52s15-14.5 15-25.4C47 18.5 40.3 12 32 12z" fill="#34c759"/><circle cx="32" cy="27" r="5.5" fill="#173753"/></svg>Hari's Guide</a></div>
   <div class="fl">
     <a href="https://testflight.apple.com/join/cqHdyecP" target="_blank" rel="noopener">TestFlight</a>
     <a href="https://github.com/harikrishnad1997/haris-guide" target="_blank" rel="noopener">Site source</a>
